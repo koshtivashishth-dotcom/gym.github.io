@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="login-bg">
+
+  <div class="login-box">
+
+    <h1>Create Account 📝</h1>
+    <p>Start your fitness journey today</p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <div class="pass-box">
+      <input type="password" id="pass" placeholder="Create Password">
+      <span onclick="togglePass('pass')">👁</span>
+    </div>
+
+    <div class="pass-box">
+      <input type="password" id="confirmPass" placeholder="Confirm Password">
+      <span onclick="togglePass('confirmPass')">👁</span>
+    </div>
+
+    <button class="btn" onclick="signup()">Signup</button>
+
+    <p class="link">Already have account? <a href="login.html">Login</a></p>
+
+  </div>
+
+</div>
+
+<script>
+// show/hide password
+function togglePass(id){
+  let input = document.getElementById(id);
+  input.type = (input.type === "password") ? "text" : "password";
+}
+
+// signup
+function signup(){
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("pass").value;
+  let confirm = document.getElementById("confirmPass").value;
+
+  if(pass !== confirm){
+    alert("Passwords do not match ❌");
+    return;
+  }
+
+  if(email === "" || pass === ""){
+    alert("Fill all details");
+    return;
+  }
+
+  localStorage.setItem("userEmail", email);
+  localStorage.setItem("userPass", pass);
+
+  alert("Signup successful 🎉");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

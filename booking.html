@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gym Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+</nav>
+
+<div class="section">
+
+  <h1>Book Your Slot 📅</h1>
+
+  <div class="card glass booking-box">
+
+    <input type="text" id="name" placeholder="Your Name">
+
+    <input type="date" id="date">
+
+    <select id="time">
+      <option value="">Select Time Slot</option>
+      <option>Morning (6AM - 9AM)</option>
+      <option>Afternoon (12PM - 3PM)</option>
+      <option>Evening (5PM - 9PM)</option>
+    </select>
+
+    <button class="btn" onclick="bookNow()">Confirm Booking</button>
+
+    <div id="summary" class="booking-summary"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+// 👤 auto fill name from login
+document.getElementById("name").value =
+  localStorage.getItem("userName") || "";
+
+// 📅 prevent past date
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("date").setAttribute("min", today);
+
+// 📅 BOOK FUNCTION
+function bookNow(){
+
+  let name = document.getElementById("name").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+
+  if(name === "" || date === "" || time === ""){
+    alert("Fill all details ❌");
+    return;
+  }
+
+  let booking = {
+    name: name,
+    date: date,
+    time: time
+  };
+
+  localStorage.setItem("booking", JSON.stringify(booking));
+
+  document.getElementById("summary").innerHTML =
+    "✅ Booking Confirmed<br><br>" +
+    "<b>" + name + "</b><br>" +
+    date + "<br>" +
+    time;
+}
+
+</script>
+
+</body>
+</html>

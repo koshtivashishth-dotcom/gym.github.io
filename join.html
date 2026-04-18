@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Join Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+// auto fill plan
+window.onload = function(){
+  let selected = localStorage.getItem("selectedPlan");
+
+  if(selected){
+    document.getElementById("plan").value = selected;
+  }
+};
+</script>
+<body>
+
+<div class="section">
+  <h1>Join Our Gym 💪</h1>
+
+  <form id="joinForm">
+
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+
+    <h3>Select Plan</h3>
+    <select id="plan">
+  <option value="">-- Select Plan --</option>
+  <option>Basic ₹999</option>
+  <option>Standard ₹1999</option>
+  <option>Premium ₹2999</option>
+  </select>
+
+    
+
+    <h3>Payment Method</h3>
+    <div class="payment-box">
+      <label><input type="radio" name="pay" value="UPI"> UPI</label>
+      <label><input type="radio" name="pay" value="Card"> Card</label>
+      <label><input type="radio" name="pay" value="Cash"> Cash</label>
+    </div>
+
+    <!-- QR -->
+    <div id="qrBox" style="display:none;">
+      <h3>Scan & Pay</h3>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay">
+    </div>
+
+    <br>
+    <button type="submit" class="btn">Pay & Join</button>
+
+  </form>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <h1>Processing Payment ⏳</h1>
+</div>
+
+<script>
+// show QR
+document.querySelectorAll('input[name="pay"]').forEach(r=>{
+  r.addEventListener('change', ()=>{
+    document.getElementById("qrBox").style.display =
+      (r.value === "UPI") ? "block" : "none";
+  });
+});
+
+// submit
+document.getElementById("joinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let plan = document.getElementById("plan").value;
+  let pay = document.querySelector('input[name="pay"]:checked');
+
+  if(plan === "" || !pay){
+    alert("Select plan & payment");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userPlan", plan);
+
+  // show loader
+  document.getElementById("loader").style.display = "flex";
+
+  setTimeout(()=>{
+    window.location.href = "success.html";
+  }, 2000);
+});
+</script>
+
+</body>
+</html>

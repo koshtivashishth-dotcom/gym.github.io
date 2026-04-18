@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Success</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🎊 CONFETTI -->
+<canvas id="confetti"></canvas>
+
+<!-- ✅ CENTER BOX -->
+<div class="success-page">
+
+  <div class="success-box">
+
+    <h1>🎉 Payment Successful!</h1>
+
+    <p id="msg"></p>
+
+    <button class="btn" onclick="location.href='index.html'">
+      Go Home
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+// 📦 GET DATA (safe)
+let name = localStorage.getItem("userName") || "User";
+let plan = localStorage.getItem("selectedPlan") || "Your Plan";
+
+// 🧾 SHOW MESSAGE
+document.getElementById("msg").innerHTML =
+  "Welcome <b>" + name + "</b> 💪<br>You joined <b>" + plan + "</b>";
+
+// 🧹 CLEAR PLAN
+localStorage.removeItem("selectedPlan");
+
+
+// 🎊 CONFETTI CANVAS FIX
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+// FULL SCREEN FIX
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// CONFETTI DATA
+let pieces = [];
+for(let i=0;i<120;i++){
+  pieces.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*6+2,
+    speed:Math.random()*3+1
+  });
+}
+
+// DRAW LOOP
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+    ctx.fillStyle="#00ffcc";
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+
+    p.y += p.speed;
+
+    if(p.y > canvas.height){
+      p.y = 0;
+      p.x = Math.random()*canvas.width;
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="login-bg">
+
+  <div class="login-box">
+
+    <h1>Welcome Back 🔐</h1>
+    <p>Login to continue your fitness journey</p>
+
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+    
+    <div class="pass-box">
+      <input type="password" id="loginPass" placeholder="Enter Password">
+      <span onclick="togglePass()">👁</span>
+    </div>
+
+    <button class="btn" onclick="login()">Login</button>
+
+    <p class="link">New user? <a href="signup.html">Create Account</a></p>
+
+  </div>
+
+</div>
+
+<script>
+// show/hide password
+function togglePass(){
+  let pass = document.getElementById("loginPass");
+  pass.type = (pass.type === "password") ? "text" : "password";
+}
+
+// login
+function login(){
+  let email = document.getElementById("loginEmail").value;
+  let pass = document.getElementById("loginPass").value;
+
+  let storedEmail = localStorage.getItem("userEmail");
+  let storedPass = localStorage.getItem("userPass");
+
+  if(email === storedEmail && pass === storedPass){
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "dashboard.html";
+  }else{
+    alert("Invalid Email or Password ❌");
+  }
+}
+</script>
+
+</body>
+</html>

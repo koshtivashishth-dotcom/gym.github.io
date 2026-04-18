@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Us</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- 🎥 VIDEO HERO -->
+<div class="video-hero">
+  <video autoplay muted loop playsinline>
+   <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay">
+    <h1>Transform Your Life 💪</h1>
+    <p>Discipline • Strength • Confidence</p>
+  </div>
+</div>
+
+<!-- ABOUT TEXT -->
+<div class="section" data-aos="fade-up">
+  <h2>Who We Are</h2>
+  <p style="max-width:700px;margin:auto;">
+    We are a premium fitness center focused on helping people achieve their dream physique 
+    with expert trainers and modern equipment.
+  </p>
+</div>
+
+<!-- TRAINERS -->
+<div class="section">
+  <h2 data-aos="fade-right">Our Trainers</h2>
+
+  <div class="grid">
+
+    <div class="card glass" data-aos="zoom-in">
+      <img src="mypic.jpg" width="100%">
+      <h3>Vashishth Koshti</h3>
+      <p>Strength Coach</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="200">
+      <img src="mypic.jpeg" width="100%">
+      <h3>Janvi Patel</h3>
+      <p>Yoga Trainer</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="400">
+      <img src="raj.jpeg" width="100%">
+      <h3>Raj Raval</h3>
+      <p>Personal Trainer</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🔥 COUNTER SECTION -->
+<div class="section" id="counterSection">
+  <h2 data-aos="fade-up">Our Achievements</h2>
+
+  <div class="grid">
+
+    <div>
+      <div class="counter" data-count="500">0</div>
+      <p>Happy Members</p>
+    </div>
+
+    <div>
+      <div class="counter" data-count="50">0</div>
+      <p>Expert Trainers</p>
+    </div>
+
+    <div>
+      <div class="counter" data-count="10">0</div>
+      <p>Years Experience</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section" data-aos="zoom-in">
+  <h2>Join Our Gym Today 🚀</h2>
+  <button class="btn" onclick="location.href='join.html'">Join Now</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Gym Website</p>
+</footer>
+
+<!-- AOS SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>

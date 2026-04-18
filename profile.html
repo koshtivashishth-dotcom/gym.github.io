@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="section">
+
+  <h1>Edit Profile 👤</h1>
+
+  <div class="profile-box glass">
+
+    <img id="preview" src="" class="profile-img">
+
+    <input type="file" id="imgUpload">
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <button class="btn" onclick="saveProfile()">Save</button>
+
+  </div>
+
+</div>
+
+<script>
+
+// 📥 LOAD DATA
+document.getElementById("name").value =
+  localStorage.getItem("userName") || "";
+
+document.getElementById("email").value =
+  localStorage.getItem("userEmail") || "";
+
+document.getElementById("preview").src =
+  localStorage.getItem("userImg") || "https://via.placeholder.com/100";
+
+// 📸 IMAGE PREVIEW + SAVE
+document.getElementById("imgUpload").addEventListener("change", function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+
+  let reader = new FileReader();
+
+  reader.onload = function(){
+    document.getElementById("preview").src = reader.result;
+    localStorage.setItem("userImg", reader.result);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// 💾 SAVE PROFILE
+function saveProfile(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  if(name === "" || email === ""){
+    alert("Fill all details ❌");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userEmail", email);
+
+  alert("Profile Updated ✅");
+}
+
+// 🚪 LOGOUT
+function logout(){
+  localStorage.removeItem("isLoggedIn");
+  window.location.href="login.html";
+}
+
+</script>
+</body>
+</html>

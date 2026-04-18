@@ -1,0 +1,451 @@
+/* ================= ROOT ================= */
+:root{
+  --bg:#0a0a0a;
+  --card:#121212;
+  --accent:#00ffcc;
+  --accent2:#ff00cc;
+  --text:#ffffff;
+}
+
+/* ================= BODY ================= */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0a0a0a,#111);
+  color:var(--text);
+}
+
+/* ================= GLOBAL FIX ================= */
+*{
+  box-sizing:border-box;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav a{
+  color:var(--accent);
+  margin:0 12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--accent2);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+/* ================= VIDEO HERO ================= */
+.video-hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+}
+
+.video-hero video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(40%) contrast(120%) saturate(120%);
+  z-index:0;
+  animation:zoomVideo 20s infinite alternate;
+}
+
+@keyframes zoomVideo{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.2);}
+}
+
+.video-hero::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+  z-index:1;
+}
+
+/* ================= OVERLAY ================= */
+.overlay{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  z-index:2;
+  width:90%;
+  max-width:700px;
+}
+
+.overlay h1{
+  font-size:50px;
+  line-height:1.2;
+  text-shadow:0 0 25px rgba(0,255,204,0.9);
+}
+
+.overlay p{
+  font-size:18px;
+  color:#ccc;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero-img{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1') no-repeat center/cover;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero-img::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.4));
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  margin-top:20px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,var(--accent),var(--accent2));
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 20px var(--accent);
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px var(--accent);
+}
+
+/* ================= SECTION ================= */
+.section{
+  padding:80px 20px;
+  text-align:center;
+}
+
+/* ================= GRID ================= */
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+}
+
+/* ================= CARD ================= */
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:20px;
+  width:260px;
+  box-shadow:0 0 20px rgba(0,255,204,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 30px var(--accent);
+}
+
+/* ================= COUNTER ================= */
+.counter{
+  font-size:45px;
+  color:var(--accent);
+  font-weight:bold;
+}
+
+/* ================= GALLERY ================= */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.img-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+  aspect-ratio:1/1;
+}
+
+.img-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.4s;
+  cursor:pointer;
+}
+
+.img-box:hover img{
+  transform:scale(1.08);
+}
+
+.overlay-text{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  text-align:center;
+  padding:10px;
+  opacity:0;
+  transition:0.3s;
+}
+
+.img-box:hover .overlay-text{
+  opacity:1;
+}
+
+/* ================= LIGHTBOX ================= */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#lightbox img{
+  max-width:90%;
+  max-height:80%;
+  border-radius:10px;
+}
+
+#close{
+  position:absolute;
+  top:20px;
+  right:40px;
+  font-size:40px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ================= FORM ================= */
+form{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+input, textarea, select{
+  width:80%;
+  padding:14px;
+  margin:12px;
+  border:none;
+  border-radius:8px;
+  background:#1a1a1a;
+  color:white;
+}
+
+input:focus, select:focus{
+  outline:none;
+  box-shadow:0 0 10px var(--accent);
+}
+
+/* ================= PAYMENT ================= */
+.payment-box{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+}
+
+.payment-box label{
+  background:#1a1a1a;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* ================= FILTER BUTTONS ================= */
+.filter-btns{
+  margin:20px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.filter-btns button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,var(--accent),var(--accent2));
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filter-btns button:hover{
+  transform:scale(1.08);
+}
+
+/* ================= LOGIN ================= */
+.login-bg{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.login-box{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+}
+
+/* ================= DASHBOARD ================= */
+.dash-card{
+  margin:30px auto;
+  padding:30px;
+  width:300px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,255,204,0.2);
+}
+
+/* ================= PROFILE ================= */
+.profile-img{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--accent);
+}
+
+/* ================= BMI ================= */
+.bmi-box{
+  max-width:400px;
+  margin:auto;
+}
+
+#bmiResult{
+  margin-top:15px;
+  color:var(--accent);
+}
+
+.bmi-bar-bg{
+  width:100%;
+  height:10px;
+  background:#222;
+  border-radius:10px;
+  margin-top:15px;
+  overflow:hidden;
+}
+
+#bmiBar{
+  height:100%;
+  width:0%;
+  border-radius:10px;
+  transition:0.5s;
+}
+
+/* ================= BOOKING ================= */
+.booking-box{
+  max-width:400px;
+  margin:auto;
+}
+
+.booking-summary{
+  margin-top:20px;
+  padding:15px;
+  border-radius:10px;
+  background:linear-gradient(45deg,#00ffcc,#00ffaa);
+  color:#000;
+  font-weight:bold;
+  animation:fadeIn 0.4s ease;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#000;
+  padding:25px;
+  text-align:center;
+  margin-top:50px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .overlay h1{
+    font-size:32px;
+  }
+}
+
+
+
+/* SUCCESS PAGE */
+.success-page{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* SUCCESS BOX */
+.success-box{
+  text-align:center;
+  padding:40px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 30px rgba(0,255,204,0.3);
+  z-index:2;
+}
+
+/* CONFETTI CANVAS */
+#confetti{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1;
+  pointer-events:none;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="booking.html">Booking</a>
+</nav>
+
+<div class="section">
+
+  <h1>BMI Calculator 🧠</h1>
+
+  <div class="card glass bmi-box">
+
+    <input type="number" id="height" placeholder="Enter Height (cm)">
+    <input type="number" id="weight" placeholder="Enter Weight (kg)">
+
+    <button class="btn" onclick="calculateBMI()">Calculate</button>
+
+    <h2 id="bmiResult"></h2>
+
+    <div class="bmi-bar-bg">
+      <div id="bmiBar"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function calculateBMI(){
+
+  let height = document.getElementById("height").value;
+  let weight = document.getElementById("weight").value;
+
+  if(height === "" || weight === ""){
+    alert("Please enter all details ❌");
+    return;
+  }
+
+  let h = height / 100;
+  let bmi = (weight / (h*h)).toFixed(2);
+
+  let status = "";
+  let color = "";
+
+  if(bmi < 18.5){
+    status = "Underweight 😐";
+    color = "#00ccff";
+  }
+  else if(bmi < 25){
+    status = "Normal ✅";
+    color = "#00ff88";
+  }
+  else if(bmi < 30){
+    status = "Overweight ⚠️";
+    color = "#ffaa00";
+  }
+  else{
+    status = "Obese ❌";
+    color = "#ff4444";
+  }
+
+  document.getElementById("bmiResult").innerHTML =
+    "Your BMI: " + bmi + " (" + status + ")";
+
+  let bar = document.getElementById("bmiBar");
+  bar.style.width = Math.min(bmi * 4, 100) + "%";
+  bar.style.background = color;
+}
+</script>
+
+</body>
+</html>

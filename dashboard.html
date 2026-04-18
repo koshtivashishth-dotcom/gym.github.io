@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="services.html">Plans</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="section">
+
+  <h1>Dashboard 👤</h1>
+
+ <div class="dash-card glass">
+  <img id="userImg" class="profile-img">
+  <h2 id="userName"></h2>
+  <p id="userEmail"></p>
+  <p id="userPlan"></p>
+  <p id="booking"></p>
+
+  <a href="profile.html"><button class="btn">Edit Profile</button></a>
+</div>
+
+  <!-- STATS -->
+  <div class="grid">
+
+    <div class="card">
+      <h2 class="counter">120+</h2>
+      <p>Members</p>
+    </div>
+
+    <div class="card">
+      <h2 class="counter">50+</h2>
+      <p>Equipment</p>
+    </div>
+
+    <div class="card">
+      <h2 class="counter">10+</h2>
+      <p>Trainers</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// 🔐 LOGIN CHECK
+if(localStorage.getItem("isLoggedIn") !== "true"){
+  window.location.href = "login.html";
+}
+
+// 📥 LOAD USER DATA
+let name = localStorage.getItem("userName") || "User";
+let email = localStorage.getItem("userEmail") || "No Email";
+let plan = localStorage.getItem("userPlan") || "No Plan Selected";
+let img = localStorage.getItem("userImg") || "https://via.placeholder.com/100";
+
+// 🧠 SET DATA TO UI
+document.getElementById("userName").innerHTML = "👤 " + name;
+document.getElementById("userEmail").innerHTML = "📧 " + email;
+document.getElementById("userPlan").innerHTML = "💳 Plan: " + plan;
+document.getElementById("userImg").src = img;
+
+// 🚪 LOGOUT FUNCTION
+function logout(){
+  localStorage.removeItem("isLoggedIn");
+  window.location.href = "login.html";
+}
+
+
+let booking = JSON.parse(localStorage.getItem("booking"));
+
+if(booking){
+  document.getElementById("booking").innerHTML =
+    "📅 " + booking.name + " - " +
+    booking.date + " (" + booking.time + ")";
+}
+</script>
+
+</body>
+</html>

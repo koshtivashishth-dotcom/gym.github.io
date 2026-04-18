@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Services</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<div class="section" data-aos="fade-up">
+  <h1>Our Services 💪</h1>
+  <p style="max-width:700px;margin:auto;">
+    We offer professional fitness services tailored to your goals.
+  </p>
+</div>
+
+<!-- SERVICES CARDS -->
+<div class="section">
+  <div class="grid">
+
+    <div class="card glass" data-aos="zoom-in">
+      <h2>🏋️ Personal Training</h2>
+      <p>One-on-one coaching for best results.</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="150">
+      <h2>🔥 Weight Training</h2>
+      <p>Build muscle with expert guidance.</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="300">
+      <h2>🏃 Cardio Training</h2>
+      <p>Improve stamina and burn fat.</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in">
+      <h2>🧘 Yoga Classes</h2>
+      <p>Relax your mind and body.</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="150">
+      <h2>🥗 Diet Plan</h2>
+      <p>Customized diet plans for fitness goals.</p>
+    </div>
+
+    <div class="card glass" data-aos="zoom-in" data-aos-delay="300">
+      <h2>🏆 Competition Prep</h2>
+      <p>Prepare for bodybuilding competitions.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRICING SECTION -->
+<div class="section">
+  <h2 data-aos="fade-up">Membership Plans 💰</h2>
+
+  <div class="grid">
+
+    <div class="card" data-aos="flip-left">
+      <h3>Basic</h3>
+      <h2>₹999/month</h2>
+      <p>Gym Access</p>
+      <button onclick="selectPlan('Basic ₹999')" class="btn">Choose Plan</button>
+    </div>
+
+    <div class="card" data-aos="flip-left" data-aos-delay="200">
+      <h3>Standard</h3>
+      <h2>₹1999/month</h2>
+      <p>Gym + Trainer</p>
+<button onclick="selectPlan('Standard ₹1999')" class="btn">Choose Plan</button>
+    </div>
+
+    <div class="card" data-aos="flip-left" data-aos-delay="400">
+      <h3>Premium</h3>
+      <h2>₹2999/month</h2>
+      <p>All Services</p>
+<button onclick="selectPlan('Premium ₹2999')" class="btn">Choose Plan</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section" data-aos="zoom-in">
+  <h2>Ready to Transform? 🚀</h2>
+  <button class="btn" onclick="location.href='join.html'">Join Now</button>
+</div>
+
+<footer>
+  <p>© 2026 Gym Website</p>
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+
+function selectPlan(plan){
+  localStorage.setItem("selectedPlan", plan);
+  window.location.href = "join.html";
+}
+
+
+</script>
+
+</body>
+</html>
